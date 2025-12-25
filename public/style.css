@@ -1,0 +1,518 @@
+/* ===================
+   BASE
+=================== */
+body {
+  background: #0b0b0b;
+  color: #e6fff7;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 40px;
+}
+
+/* ===================
+   HEADER
+=================== */
+.header {
+  background: linear-gradient(135deg, #000, #111);
+  border: 2px solid #00ffd0;
+  box-shadow: 0 0 25px rgba(0, 255, 200, 0.25);
+  border-radius: 18px;
+  padding: 50px;
+  margin-bottom: 40px;
+}
+
+/* Fashion stretched title */
+.stretch-text {
+  font-size: 120px;
+  font-weight: 900;
+  letter-spacing: -14px;
+  line-height: 0.85;
+
+  transform: scaleY(1.9);
+  transform-origin: center;
+
+  text-transform: uppercase;
+  text-align: center;
+
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+
+  margin: 0 auto 20px auto;
+
+  color: #e6fff7;
+  text-shadow:
+    0 0 18px rgba(0, 255, 200, 0.18),
+    0 0 40px rgba(0, 255, 200, 0.1);
+}
+/* subtitle */
+.subtitle {
+  margin-top: 20px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #00ffd0;
+}
+
+/* timer */
+.timer {
+  margin-top: 25px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff0055;
+}
+
+/* ===================
+   AUTH BUTTON
+=================== */
+button {
+  background: #ff0055;
+  color: #fff;
+  font-weight: bold;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* ===================
+   NOMINATIONS
+=================== */
+.nomination-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #e6fff7;
+  border: 1px solid rgba(0, 255, 200, 0.35);
+  cursor: pointer;
+  font-size: 16px;
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.nomination-btn:hover {
+  background: rgba(0, 255, 200, 0.08);
+  box-shadow: 0 0 18px rgba(0, 255, 200, 0.2);
+}
+
+/* selected nomination */
+.nomination-btn.selected {
+  background: rgba(0, 255, 200, 0.18);
+  border-color: #00ffd0;
+  box-shadow: 0 0 28px rgba(0, 255, 200, 0.35);
+}
+
+/* voted nomination */
+.nomination-btn.voted {
+  background: rgba(0, 255, 200, 0.1);
+  border-color: #00ffd0;
+  color: #00ffd0;
+  font-weight: bold;
+}
+
+/* ===================
+   CANDIDATES
+=================== */
+.candidate {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stretch-text {
+  font-size: 120px;              /* ↓ было 140 */
+  font-weight: 900;
+  letter-spacing: -14px;
+  line-height: 0.85;
+
+  transform: scaleY(1.9);
+  transform-origin: center;
+
+  text-transform: uppercase;
+  text-align: center;
+
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+
+  margin: 0 auto 20px auto;
+
+  color: #e6fff7;
+  text-shadow:
+    0 0 18px rgba(0, 255, 200, 0.18),
+    0 0 40px rgba(0, 255, 200, 0.1);
+}
+.divider {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00ffd0,
+    transparent
+  );
+  margin: 25px auto;
+  opacity: 0.8;
+}
+.divider {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00ffd0,
+    transparent
+  );
+  margin: 25px auto;
+  opacity: 0.8;
+}
+
+.main-nominations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.main-nomination {
+  font-size: 28px;
+  padding: 40px;
+  text-align: center;
+  background: linear-gradient(135deg, #001f17, #000);
+  border: 2px solid #00ffcc;
+  color: #00ffcc;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.main-nomination:hover {
+  box-shadow: 0 0 25px rgba(0,255,204,0.4);
+  transform: scale(1.02);
+}
+
+/* ===== ОСТАЛЬНЫЕ ===== */
+.other-nominations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.other-nominations .nomination-btn {
+  font-size: 16px;
+  padding: 14px 18px;
+  background: #0f0f0f;
+  border: 1px solid #222;
+  color: #aaa;
+}
+
+.other-nominations .nomination-btn:hover {
+  color: #00ffcc;
+  border-color: #00ffcc;
+}
+body.dimmed::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 5;
+}
+
+.main-nomination {
+  position: relative;
+  z-index: 10;
+}
+
+.main-nomination.focused {
+  box-shadow:
+    0 0 30px rgba(0,255,204,0.6),
+    0 0 80px rgba(0,255,204,0.3);
+  transform: scale(1.05);
+}
+
+.nomination-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.nomination-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+  transform: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.nomination-desc {
+    font-size: 12px;
+    color: #777;
+    max-width: 45%;
+    text-align: right;
+    line-height: 1.3;
+}
+
+.main-nomination .nomination-desc {
+    color:#00ffcc;
+    font-size:13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.section-divider {
+    margin: 30px 0;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #00ffcc,
+        transparent,
+    );
+    opacity: 0.6;
+}
+
+.nomination-btn {
+  transition: 
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.nomination-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 255, 204, 0.15);
+}
+.main-nomination {
+  position: relative;
+  border: 2px solid #00ffcc;
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+}
+
+.main-nomination::after {
+  content: "MAIN";
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #00ffcc;
+  background: #0b0b0b;
+  padding: 2px 6px;
+}
+
+/* ===== MAIN KING / QUEEN BUTTONS ===== */
+
+
+/* чуть разные вайбы */
+.main-nomination.king {
+  color: #00ffcc;
+  border-color: #00ffcc;
+}
+
+.main-nomination.queen {
+  color: #00ffcc;
+  border-color: #00ffcc;
+}
+
+
+.nomination-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  padding: 40px 50px;
+
+  background: transparent;
+  border: 2px solid #222;
+  cursor: pointer;
+
+  text-align: left;
+}
+
+/* ===== ГЛАВНЫЕ НОМИНАЦИИ ===== */
+.main-nomination {
+  min-height: 160px;
+}
+
+
+/* ===== ОПИСАНИЕ ===== */
+.nomination-desc {
+  max-width: 45%;
+  font-size: 14px;
+  line-height: 1.4;
+
+  color: rgba(180, 180, 180, 0.6);
+  text-align: right;
+}
+
+/* ===== ЦВЕТА ===== */
+.main-nomination.king {
+  border-color: #ff0055;
+}
+
+.main-nomination.king .nomination-title {
+  color: #ff0055;
+}
+
+.main-nomination.queen {
+  border-color: #00ffcc;
+}
+
+.main-nomination.queen .nomination-title {
+  color: #00ffcc;
+}
+
+
+.main-nomination {
+  position: relative;
+  padding: 50px 40px;
+  min-height: 160px;
+
+  background: transparent;
+  border: 2px solid #00ffcc;
+
+  transform: translateY(0); /* ТОЛЬКО позиция */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.main-nomination .nomination-title {
+  font-size: 40px;
+  font-weight: 900;
+  text-transform: uppercase;
+
+  transform: scaleY(1.35) scaleX(0.9);
+  transform-origin: left center;
+
+  letter-spacing: -4px;
+  line-height: 0.95;
+}
+
+
+
+
+.main-nomination {
+  position: relative;
+  padding: 50px 40px;
+  min-height: 160px;
+
+  background: transparent;
+  border: 2px solid #00ffcc;
+
+  transform: translateY(0);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.main-nomination:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 12px 30px rgba(0,255,204,0.35);
+}
+
+.main-nomination {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 28px 32px;
+  min-height: auto;
+
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #00ffcc;
+  border-radius: 14px;
+
+  transform: translateY(0);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+/* hover — только подъём */
+.main-nomination:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0,255,204,0.35);
+  background: rgba(0, 255, 204, 0.05);
+}
+
+.main-nomination .nomination-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+  line-height: 1.2;
+
+  transform: none;
+}
+
+.main-nomination .nomination-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+  line-height: 1.2;
+
+  transform: none;
+}
+
+.main-nomination.king {
+  border-color: #00ffcc;
+}
+
+.main-nomination.king .nomination-title {
+  color: #00ffcc;
+}
+
+.main-nomination.queen {
+  border-color: #00ffcc;
+}
+
+.main-nomination.queen .nomination-title {
+  color: #00ffcc;
+}
+
+
+.main-nomination.king {
+  background: linear-gradient(
+    120deg,
+    #120006,
+    #002f28,
+    #120006
+  );
+}
+
+.main-nomination.queen {
+  background: linear-gradient(
+    120deg,
+    #001f1a,
+    #003f36,
+    #001f1a
+  );
+}
+
+.main-nomination.queen {
+  background: linear-gradient(
+    120deg,
+    #001f1a,
+    #003f36,
+    #001f1a
+  );
+}

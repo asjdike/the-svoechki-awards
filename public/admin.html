@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>ADMIN • Results</title>
+  <style>
+    body {
+      background: #0b0b0b;
+      color: #e6fff7;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #00ffcc;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px 14px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: none;
+      margin-right: 10px;
+    }
+
+    input {
+      width: 260px;
+    }
+
+    button {
+      background: #00ffcc;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .nomination {
+      margin-top: 30px;
+      padding: 20px;
+      border: 1px solid #222;
+      border-radius: 10px;
+      background: #111;
+    }
+
+    .nomination h2 {
+      margin-bottom: 10px;
+      color: #ff0055;
+    }
+
+    .candidate {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #222;
+    }
+
+    .candidate:last-child {
+      border-bottom: none;
+    }
+
+    .votes {
+      color: #00ffcc;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛡 ADMIN PANEL — RESULTS</h1>
+
+  <input id="key" type="password" placeholder="ADMIN KEY" />
+  <button onclick="loadResults()">Загрузить результаты</button>
+
+  <div id="results"></div>
+
+  <script>
+    function loadResults() {
+      const key = document.getElementById("key").value;
+
+      fetch(`/admin/results?key=${key}`)
+        .then(res => {
+          if (!res.ok) throw new Error("Неверный ключ");
+          return res.json();
+        })
+        .then(data => {
+          const container = document.getElementById("results");
+          container.innerHTML = "";
+
+          for (const nomination in data) {
+            const block = document.createElement("div");
+            block.className = "nomination";
+
+            const title = document.createElement("h2");
+            title.textContent = nomination;
+
+            block.appendChild(title);
+
+            const entries = Object.entries(data[nomination])
+              .sort((a, b) => b[1] - a[1]);
+
+            entries.forEach(([name, count]) => {
+              const row = document.createElement("div");
+              row.className = "candidate";
+
+              row.innerHTML = `
+                <span>${name}</span>
+                <span class="votes">${count}</span>
+              `;
+
+              block.appendChild(row);
+            });
+
+            container.appendChild(block);
+          }
+        })
+        .catch(err => {
+          alert("❌ Ошибка: " + err.message);
+        });
+    }
+  </script>
+
+</body>
+</html>
